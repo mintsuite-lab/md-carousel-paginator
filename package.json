@@ -1,0 +1,32 @@
+{
+  "name": "md-carousel-paginator",
+  "version": "1.0.0",
+  "description": "Zero-dependency pure-JS Markdown-to-Carousel semantic paginator (supports :::stats, :::compare, ==highlight==, code-fence-safe --- dividers, and mobile-density auto-splitting).",
+  "type": "module",
+  "main": "./src/paginator.js",
+  "exports": {
+    ".": "./src/paginator.js"
+  },
+  "bin": {
+    "md-carousel-paginate": "./bin/paginate.mjs"
+  },
+  "scripts": {
+    "test": "node tests/paginator.test.mjs"
+  },
+  "keywords": [
+    "markdown",
+    "carousel",
+    "slides",
+    "paginator",
+    "ast",
+    "xiaohongshu",
+    "rednote",
+    "linkedin",
+    "zero-dependency",
+    "local-first"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
