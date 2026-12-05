@@ -59,8 +59,16 @@ function parseCustomBlocks(rawSlideText) {
       continue;
     }
 
-    // 对比卡 :::compare ... :::
+    // 对比卡 :::compare [左标题 => 右标题] ... :::
     if (trimmed.startsWith(":::compare")) {
+      const headerSpec = trimmed.slice(":::compare".length).trim();
+      let leftHeader = "";
+      let rightHeader = "";
+      if (headerSpec.includes("=>")) {
+        [leftHeader, rightHeader] = headerSpec.split("=>").map((s) => s.trim());
+      } else if (headerSpec.includes("|")) {
+        [leftHeader, rightHeader] = headerSpec.split("|").map((s) => s.trim());
+      }
       const rows = [];
       i++;
       while (i < lines.length && !lines[i].trim().startsWith(":::")) {
@@ -75,7 +83,7 @@ function parseCustomBlocks(rawSlideText) {
         i++;
       }
       i++;
-      if (rows.length) blocks.push({ type: "compare", rows });
+      if (rows.length) blocks.push({ type: "compare", rows, leftHeader, rightHeader });
       continue;
     }
 

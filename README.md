@@ -3,8 +3,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-blue.svg)](#quick-start)
 [![Visual Renderer](https://img.shields.io/badge/Live%20Studio-SlideMint%20Pro-6366f1.svg)](https://slidemint-pro.pages.dev/studio)
+[![Discussions](https://img.shields.io/badge/GitHub-Discussions-0ea5e9.svg)](https://github.com/mintsuite-lab/md-carousel-paginator/discussions)
 
 **Zero-dependency, pure-JavaScript Markdown-to-Carousel semantic paginator for RedNote (Xiaohongshu 3:4), LinkedIn (4:5), Instagram, and X slide decks.**
+
+[简体中文文档](./README_CN.md) · [Try Hosted Visual Studio](https://slidemint-pro.pages.dev/studio)
+
+![Markdown to Slide AST & 3:4 Card comparison](./docs/preview.png)
 
 Turns plain Markdown (with optional `:::stats`, `:::compare`, `==highlight==`, and fenced-code-safe `---` dividers) into a clean, render-ready slide AST (`cover` / `body` / `cta`) in both browsers and Node.js.
 
@@ -16,7 +21,7 @@ Turns plain Markdown (with optional `:::stats`, `:::compare`, `==highlight==`, a
 - **Visual-Density Auto-Splitting**: When no `---` dividers are provided, automatically splits long articles by heading hierarchy and estimated mobile-screen visual weight.
 - **Rich Carousel Block Syntax**:
   - `:::stats` — KPI metric cards (`Value | Label | Optional Note`)
-  - `:::compare` — Two-column Before vs After comparison blocks (`Old Way => New Way`)
+  - `:::compare [Left Header => Right Header]` — Two-column Before vs After comparison blocks with optional custom column headers (v1.1) and `Old Way => New Way` rows
   - `==highlight==`, `**bold**`, `` `inline code` `` — Structured inline token parser (`parseInlineTokens`)
   - `@tag:` — Kicker/category badges
   - `>` — Pull-quote callout blocks
@@ -67,13 +72,17 @@ npm test
 
 ---
 
-## Need a Visual Canvas Renderer?
+## MintSuite Lab Open-Source Matrix (MIT · 0 Dependencies)
 
 This MIT package open-sources the semantic pagination AST engine used inside **[MintSuite Pro — SlideMint Studio](https://slidemint-pro.pages.dev/studio)** (browser-based 3:4 / 4:5 Canvas renderer with 10 themes, compliance scanning, and batch ZIP export).
 
-See also our other zero-dependency local-first MIT tools under **[MintSuite Lab](https://github.com/mintsuite-lab)**:
-- [local-exif-cleaner](https://github.com/mintsuite-lab/local-exif-cleaner) — Lossless binary JPEG / PNG / WebP EXIF & GPS stripper
-- [cn-ad-compliance-checker](https://github.com/mintsuite-lab/cn-ad-compliance-checker) — Bilingual Chinese Ad-Law & social media copy compliance linter
+| Repository | Purpose | Free Web Tool | Discussions |
+| :--- | :--- | :--- | :--- |
+| **[md-carousel-paginator](https://github.com/mintsuite-lab/md-carousel-paginator)** *(this repo)* | Markdown-to-Carousel slide AST paginator (`:::stats`, custom `:::compare`, code-fence-safe `---`) | [SlideMint Studio](https://slidemint-pro.pages.dev/studio) | [Join](https://github.com/mintsuite-lab/md-carousel-paginator/discussions) |
+| **[local-exif-cleaner](https://github.com/mintsuite-lab/local-exif-cleaner)** | Lossless binary EXIF / GPS / XMP / PNG / WebP stripper | [Remove EXIF](https://slidemint-pro.pages.dev/remove-exif) | [Join](https://github.com/mintsuite-lab/local-exif-cleaner/discussions) |
+| **[cn-ad-compliance-checker](https://github.com/mintsuite-lab/cn-ad-compliance-checker)** | Bilingual Chinese Ad-Law, RedNote OCR (`xhs_ocr`) & social copy CI linter | [Compliance Checker](https://slidemint-pro.pages.dev/compliance-checker) | [Join](https://github.com/mintsuite-lab/cn-ad-compliance-checker/discussions) |
+
+Also check our free local batch compressor ([slidemint-pro.pages.dev/image-compress](https://slidemint-pro.pages.dev/image-compress)).
 
 ## License
 

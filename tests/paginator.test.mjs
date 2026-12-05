@@ -76,4 +76,20 @@ Short intro paragraph.
   console.log("  [PASS] Inline token parser (bold / highlight / inline code)");
 }
 
+// 4. Custom :::compare headers (`:::compare Left Header => Right Header`)
+{
+  const md = `## Custom Compare
+:::compare Crowded Draft => Clean Layout
+Dense wall of text => 3 scannable bullets
+Tiny margins => Generous breathing room
+:::`;
+  const slides = paginateMarkdown(md, { autoSplit: false });
+  const cmp = slides[0].blocks.find((b) => b.type === "compare");
+  assert.ok(cmp, "Expected compare block");
+  assert.equal(cmp.leftHeader, "Crowded Draft");
+  assert.equal(cmp.rightHeader, "Clean Layout");
+  assert.equal(cmp.rows.length, 2);
+  console.log("  [PASS] Custom :::compare leftHeader / rightHeader syntax");
+}
+
 console.log("\nALL MD-CAROUSEL-PAGINATOR TESTS PASSED!");

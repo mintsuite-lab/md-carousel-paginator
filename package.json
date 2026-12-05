@@ -1,7 +1,7 @@
 {
   "name": "md-carousel-paginator",
-  "version": "1.0.0",
-  "description": "Zero-dependency pure-JS Markdown-to-Carousel semantic paginator (supports :::stats, :::compare, ==highlight==, code-fence-safe --- dividers, and mobile-density auto-splitting).",
+  "version": "1.1.0",
+  "description": "Zero-dependency pure-JS Markdown-to-Carousel semantic paginator (supports :::stats, custom-header :::compare, ==highlight==, code-fence-safe --- dividers, and mobile-density auto-splitting).",
   "type": "module",
   "main": "./src/paginator.js",
   "exports": {
